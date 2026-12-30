@@ -21,8 +21,7 @@ export const externalLinks = {
   ipedsFsaPanelRepo: "https://github.com/markjayson13/IPEDS-FSA_Panel",
   macroByMarkLinkedIn: "https://www.linkedin.com/company/macrobymark/",
   islaAppStore: "https://apps.apple.com/app/id6826941890",
-  // Fill in with the game page (https://www.roblox.com/games/<placeId>/...) to show the Roblox buttons.
-  islaRoblox: "" as string,
+  islaRoblox: "https://www.roblox.com/share?code=775729dcc1ee854a976f1da5f85b0f27&type=ExperienceDetails&stamp=1798674047408" as string,
 } as const;
 
 export type StructuredDataValue =
