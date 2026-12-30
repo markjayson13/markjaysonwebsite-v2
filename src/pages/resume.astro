@@ -3,9 +3,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { resumePage } from "../data/editorial";
 import { buildProfilePageStructuredData } from "../data/site";
 
-const pageTitle = "Resume | Mark Jayson Farol, Economist & Data Scientist";
+const pageTitle = "Resume | Mark Jayson Farol, Economist & Research Analyst";
 const pageDescription =
-  "Resume of Mark Jayson Farol: M.A. in Quantitative Business Economics (UNLV), graduate research and teaching, and founder of Macro by Mark.";
+  "Resume of Mark Jayson Farol: M.A. in Quantitative Business Economics (UNLV), graduate researcher, working-paper series editor, and WEAI presenter.";
 const pageUrl = new URL(Astro.url.pathname, Astro.site ?? "https://markjayson.com").toString();
 ---
 
@@ -133,6 +133,11 @@ const pageUrl = new URL(Astro.url.pathname, Astro.site ?? "https://markjayson.co
                     <h3>{certification.title}</h3>
                     <strong>{certification.provider}</strong>
                     <p>{certification.summary}</p>
+                    {certification.href && (
+                      <a class="resume-page__card-link" href={certification.href} target="_blank" rel="noreferrer">
+                        Show credential
+                      </a>
+                    )}
                   </article>
                 ))
               }
