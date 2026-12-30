@@ -36,6 +36,7 @@ export type HomeLatestItem = {
   summary: string;
   href: string;
   cta: string;
+  secondary?: { href: string; cta: string };
 };
 
 export type HomeContact = {
@@ -121,6 +122,7 @@ export type PortfolioHubEntry = {
   tags: string[];
   href?: string;
   ctaLabel?: string;
+  links?: { label: string; href: string }[];
 };
 
 export type ProfileButton = {
@@ -158,9 +160,18 @@ export const homePage = {
       label: "New",
       title: "Macro by Mark",
       summary:
-        "A platform I built that brings economic data, interactive models, and learning tools into one place, so anyone can learn macroeconomics their way.",
+        "My free platform for learning macroeconomics. Start with a question, build the concept, then test it in working models like IS–LM and AD–AS and in browser simulators. Plus adds Marco, a study assistant.",
       href: externalLinks.macroByMark,
       cta: "Visit macrobymark.com",
+    },
+    {
+      label: "Out Now",
+      title: "Isla: Marco’s Resort Tycoon",
+      summary:
+        "My 3D island tycoon game. Start with one juice stand, set your prices, hire a crew, and grow the island into a resort. On the App Store for iPhone and iPad, and on Roblox as Isla: Island Tycoon.",
+      href: externalLinks.islaAppStore,
+      cta: "App Store",
+      ...(externalLinks.islaRoblox ? { secondary: { href: externalLinks.islaRoblox, cta: "Roblox" } } : {}),
     },
     {
       label: "Under Review",
@@ -170,15 +181,7 @@ export const homePage = {
       href: withBase("/portfolio#publications"),
       cta: "View publications",
     },
-    {
-      label: "Launched",
-      title: "UNLV Undergraduate Economics Working Paper Series",
-      summary:
-        "I helped establish the series and built its website and publishing workflow. It launched in September 2026 with 15 working papers.",
-      href: withBase("/portfolio#projects"),
-      cta: "View project",
-    },
-  ] satisfies HomeLatestItem[],
+  ] satisfies HomeLatestItem[] as HomeLatestItem[],
   crawlLinks: [
     {
       label: "About",
@@ -252,7 +255,7 @@ export const bioPage = {
       title: "What's next",
       paragraphs: [
         "I'm open to economist, research analyst, data analyst, and policy or higher-ed research roles, as well as PhD programs in economics.",
-        "On the side, I build Macro by Mark, a platform that brings economic data, interactive models, and learning tools into one place. Outside work, I'm a musician, songwriter, and actor.",
+        "On the side, I build Macro by Mark, a free platform for learning macroeconomics with working models, simulators, and classroom quizzes. I also made Isla, an island tycoon game on the App Store and Roblox. Outside work, I'm a musician, songwriter, and actor.",
       ],
     },
   ],
@@ -388,7 +391,7 @@ export const resumePage = {
     },
     {
       title: "Macro by Mark",
-      description: "My platform for learning macroeconomics with real data, interactive models, and lessons.",
+      description: "My free platform for learning macroeconomics with working models, simulators, and classroom quizzes.",
       href: externalLinks.macroByMark,
       cta: "Visit site",
     },
@@ -501,20 +504,24 @@ export const portfolioPage = {
       eyebrow: "Learning platform",
       title: "Macro by Mark",
       abstract:
-        "A web platform I designed and built that teaches U.S. macroeconomics through interactive model references, simulators, and lessons, backed by economic-data and forecasting infrastructure. Full-stack TypeScript on Next.js and React, with Postgres, a time-series database, Trigger.dev jobs, and Stripe billing.",
+        "A free platform I designed and built for learning macroeconomics. Learners start with an everyday question, build the concept, then test it in working models (IS–LM, AD–AS, the Phillips curve, the Taylor rule) and in simulators of GDP, banking, policy rules, and growth that run without signing in. Instructors can print worksheets or host live quizzes, students join with a classroom PIN, and Plus adds Marco, a study assistant. Full-stack TypeScript on Next.js and React, with Postgres and Stripe billing.",
       tags: ["econ-education", "software"],
       href: externalLinks.macroByMark,
       ctaLabel: "Visit site",
     },
     {
-      id: "portfolio-marcos-island",
+      id: "portfolio-isla",
       sectionId: "projects",
       year: "2026",
-      eyebrow: "Game · in development",
-      title: "Marco's Island: 3D Economic Tycoon Game",
+      eyebrow: "Game · App Store and Roblox",
+      title: "Isla: Marco’s Resort Tycoon",
       abstract:
-        "A real-time 3D resource-management game where players harvest, price, and sell goods, then reinvest in businesses, workers, and upgrades, all built around a tuned in-game economy with documented balance checks. Written in TypeScript and Three.js, with an iOS build. In development and playtesting.",
+        "A 3D island tycoon game. Players start with one juice stand, pick and price goods, hire a crew, and reinvest until the island has a ferry, an airport, and hotels, all running on a tuned in-game economy with documented balance checks. Out on the App Store for iPhone and iPad, built in TypeScript and Three.js. The Roblox version, Isla: Island Tycoon, is rebuilt in Luau, with six players to a server.",
       tags: ["software", "econ-education"],
+      links: [
+        { label: "App Store", href: externalLinks.islaAppStore },
+        ...(externalLinks.islaRoblox ? [{ label: "Play on Roblox", href: externalLinks.islaRoblox }] : []),
+      ],
     },
     {
       id: "portfolio-getriff",

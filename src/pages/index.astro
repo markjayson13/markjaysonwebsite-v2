@@ -81,9 +81,16 @@ import { buildHomeStructuredData } from "../data/site";
                   <p class="home-latest-band__label">{item.label}</p>
                   <h3 class="home-latest-band__card-title">{item.title}</h3>
                   <p class="home-latest-band__summary">{item.summary}</p>
-                  <a class="home-latest-band__cta" href={item.href}>
-                    {item.cta}
-                  </a>
+                  <div class="home-latest-band__ctas">
+                    <a class="home-latest-band__cta" href={item.href}>
+                      {item.cta}
+                    </a>
+                    {item.secondary && (
+                      <a class="home-latest-band__cta" href={item.secondary.href}>
+                        {item.secondary.cta}
+                      </a>
+                    )}
+                  </div>
                 </article>
               ))
             }

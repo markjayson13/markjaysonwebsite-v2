@@ -147,10 +147,20 @@ const defaultPanel = panels.find((panel) => panel.id === "research")?.id ?? pane
                             </ul>
 
                             {
-                              entry.href && entry.ctaLabel && (
-                                <a class="replica-outline-button replica-outline-button--dark" href={entry.href} target="_blank" rel="noreferrer">
-                                  {entry.ctaLabel}
-                                </a>
+                              entry.links ? (
+                                <div class="portfolio-entry__actions">
+                                  {entry.links.map((link) => (
+                                    <a class="replica-outline-button replica-outline-button--dark" href={link.href} target="_blank" rel="noreferrer">
+                                      {link.label}
+                                    </a>
+                                  ))}
+                                </div>
+                              ) : (
+                                entry.href && entry.ctaLabel && (
+                                  <a class="replica-outline-button replica-outline-button--dark" href={entry.href} target="_blank" rel="noreferrer">
+                                    {entry.ctaLabel}
+                                  </a>
+                                )
                               )
                             }
                           </div>

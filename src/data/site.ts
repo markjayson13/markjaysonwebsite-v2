@@ -20,6 +20,9 @@ export const externalLinks = {
   ipedsPanelingRepo: "https://github.com/markjayson13/IPEDS_Paneling",
   ipedsFsaPanelRepo: "https://github.com/markjayson13/IPEDS-FSA_Panel",
   macroByMarkLinkedIn: "https://www.linkedin.com/company/macrobymark/",
+  islaAppStore: "https://apps.apple.com/app/id6826941890",
+  // Fill in with the game page (https://www.roblox.com/games/<placeId>/...) to show the Roblox buttons.
+  islaRoblox: "" as string,
 } as const;
 
 export type StructuredDataValue =
@@ -268,7 +271,7 @@ export const buildHomeStructuredData = (): StructuredDataNode[] => [
     "@id": `${externalLinks.macroByMark}/#organization`,
     name: "Macro by Mark",
     url: externalLinks.macroByMark,
-    description: "A platform that brings economic data, interactive models, and learning tools for macroeconomics into one place.",
+    description: "A free platform for learning macroeconomics through concepts, working models, browser simulators, and classroom quizzes.",
     founder: personRef,
     sameAs: [externalLinks.macroByMarkLinkedIn],
   },

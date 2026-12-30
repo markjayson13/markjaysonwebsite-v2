@@ -2974,3 +2974,16 @@ body[data-page="profiles"] .profiles-page__button:nth-child(5) {
   text-decoration: underline;
   text-underline-offset: 0.3em;
 }
+
+body[data-page="home"] .home-latest-band__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.4rem;
+  margin-top: auto;
+}
+
+.portfolio-entry__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
