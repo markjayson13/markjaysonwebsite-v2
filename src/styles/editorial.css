@@ -2961,3 +2961,16 @@ body[data-page="profiles"] .profiles-page__button:nth-child(5) {
     font-size: 0.86rem;
   }
 }
+
+.resume-page__card-link {
+  justify-self: start;
+  margin-top: 0.4rem;
+  color: inherit;
+  font-family: var(--replica-font-ui);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}

@@ -84,6 +84,7 @@ export type CertificationEntry = {
   provider: string;
   summary: string;
   track: string;
+  href?: string;
 };
 
 export type SkillGroup = {
@@ -147,7 +148,7 @@ export const homePage = {
     headlineFrame: ["Martinez", "Farol"],
     roles: [
       { label: "Economist", href: withBase("/portfolio#research") },
-      { label: "Data Scientist", href: withBase("/portfolio#projects") },
+      { label: "Research Analyst", href: withBase("/portfolio#projects") },
       { label: "Creative", href: withCreativeSite("/") },
     ],
     videoSrc: withBase("/media/canva-home-hero.mp4"),
@@ -157,25 +158,25 @@ export const homePage = {
       label: "New",
       title: "Macro by Mark",
       summary:
-        "My macroeconomics learning site, with concept guides, theoretical models with graded practice, and simulators that run in the browser.",
+        "A platform I built that brings economic data, interactive models, and learning tools into one place, so anyone can learn macroeconomics their way.",
       href: externalLinks.macroByMark,
       cta: "Visit macrobymark.com",
     },
     {
-      label: "Open Source",
-      title: "IPEDS Institution-Year Panel",
+      label: "Under Review",
+      title: "Cost of Attendance Headroom and Institutional Grant Substitution",
       summary:
-        "A Python and SQL pipeline that turns the annual NCES IPEDS Access databases into a checked institution-year panel for 2004–2023.",
-      href: externalLinks.ipedsPanelRepo,
-      cta: "View on GitHub",
+        "With Djeto Assane, now under review at Contemporary Economic Policy. We presented it at WEAI's 101st Annual Conference in Denver in June 2026.",
+      href: withBase("/portfolio#publications"),
+      cta: "View publications",
     },
     {
-      label: "Latest Publication",
-      title: "Revisiting Bennett’s Hypothesis",
+      label: "Launched",
+      title: "UNLV Undergraduate Economics Working Paper Series",
       summary:
-        "Published in Spectra Undergraduate Research Journal. Tests whether student aid raises the cost of attendance at public and private nonprofit colleges.",
-      href: externalLinks.bennettDoi,
-      cta: "Read publication",
+        "I helped establish the series and built its website and publishing workflow. It launched in September 2026 with 15 working papers.",
+      href: withBase("/portfolio#projects"),
+      cta: "View project",
     },
   ] satisfies HomeLatestItem[],
   crawlLinks: [
@@ -223,36 +224,35 @@ export const bioPage = {
     {
       title: "Economist by training",
       paragraphs: [
-        "My name is Mark Jayson Farol. I am a quantitative economist with a Master of Arts in Quantitative Business Economics from the University of Nevada, Las Vegas. My training is in economic analysis and causal inference: working out why the data looks the way it does, as well as what it shows.",
+        "My name is Mark Jayson Farol. I'm an economist who uses large-scale administrative data to study higher-education finance: how colleges respond to financial-aid policy, and what that means for what students pay. I earned my Master of Arts in Quantitative Business Economics at the University of Nevada, Las Vegas.",
         "I think in structural models. I test my own intuition against the evidence and check that a pattern is real before anyone acts on it.",
       ],
     },
     {
       title: "Building the data",
       paragraphs: [
-        "Complex economic questions rarely come with clean data. I have spent a lot of time working with large, disorganized administrative datasets and building the infrastructure needed to make causal analysis possible.",
-        "I build those pipelines myself in Python and SQL, so each dataset is reproducible and traceable to its source before a single econometric model runs. My IPEDS and Federal Student Aid panel pipelines are public on GitHub.",
+        "Complex economic questions rarely come with clean data. At UNLV, I built the data infrastructure behind a 20-year IPEDS institution-year panel (141,711 rows by 1,864 columns, with all 39 QA checks passed) and a reproducible Python, DuckDB, and SQL pipeline that turned weeks of manual processing into automated builds.",
+        "That work supports four working papers on aid packaging, tuition-setting, and federal cost-of-attendance policy.",
       ],
     },
     {
-      title: "Why economics",
+      title: "Research so far",
       paragraphs: [
-        "I have always been drawn to the places where human behavior, incentive structures, and measurable data intersect. That curiosity pushed me toward economics before I had the language to explain why.",
-        "I chose economics because it gave me a rigorous way to study decisions instead of only describing them. Math and programming sharpened that further.",
+        "I published \"Revisiting Bennett's Hypothesis\" in Spectra in 2025, and my papers on UNLV's repository have passed 1,800 downloads. With Djeto Assane, I co-presented research on Title IV aid packaging at WEAI's 101st Annual Conference. That paper is now under review at Contemporary Economic Policy.",
       ],
     },
     {
       title: "Teaching and explaining",
       paragraphs: [
-        "Results only matter if the people who need them can understand them. I have spent years explaining economics to students, faculty, and non-specialists, whether that meant walking through a regression table or rewriting a methods section for a policy audience. UNLV selected me as an Outstanding Student Commencement Speaker.",
-        "Teaching reinforced that. As a graduate teaching assistant, I worked with students on drawing valid economic inferences, judging their own findings critically, and knowing when a result is worth building on.",
+        "Results only matter if the people who need them can understand them. As a graduate teaching assistant, I supported five economics courses, from principles through econometrics, and mentored 10 undergraduate researchers through their capstones.",
+        "I helped establish the UNLV Undergraduate Economics Working Paper Series, built its website and publishing workflow, and now edit and organize it. UNLV also selected me as student commencement speaker for its December 2025 graduation.",
       ],
     },
     {
       title: "What's next",
       paragraphs: [
-        "I want to apply these tools in business, especially analytics, financial economics, and strategy, in roles where the quantitative work is rigorous and the results shape decisions.",
-        "I also run Macro by Mark, a macroeconomics learning site built from the models and simulators I first made to teach myself.",
+        "I'm open to economist, research analyst, data analyst, and policy or higher-ed research roles, as well as PhD programs in economics.",
+        "On the side, I build Macro by Mark, a platform that brings economic data, interactive models, and learning tools into one place. Outside work, I'm a musician, songwriter, and actor.",
       ],
     },
   ],
@@ -289,21 +289,21 @@ export const resumePage = {
       subtitle: "Quantitative Business Economics, University of Nevada, Las Vegas",
       dates: "Aug 2024 – Dec 2025",
       summary:
-        "Advanced graduate training in economic theory, applied statistics, quantitative research, and econometric methods. Selected as an Outstanding Student Commencement Speaker.",
+        "Advanced training in econometrics, macroeconomics, causal inference, and applied data analysis. Co-presented research at WEAI's 101st Annual Conference and was student commencement speaker in December 2025. Member of WEAI and the American Economic Association.",
     },
     {
       title: "Bachelor of Science in Business Administration",
       subtitle: "Economics, University of Nevada, Las Vegas",
       dates: "Aug 2019 – May 2024",
       summary:
-        "Coursework across business, economics, and communication, plus my first research paper and first publication.",
+        "Training in econometrics, research methods, and intermediate micro and macro. Published applied research on student aid and college costs in Spectra and presented at the Undergraduate Research Symposium. Member of the UNLV Economics Club.",
     },
     {
       title: "Minor in Theatre",
       subtitle: "University of Nevada, Las Vegas",
       dates: "Aug 2019 – May 2024",
       summary:
-        "Training that strengthened presentation skills and public-speaking confidence alongside the economics coursework.",
+        "Theatre training strengthened public speaking, storytelling, presentation, and audience awareness.",
     },
     {
       title: "Advanced Diploma",
@@ -313,66 +313,58 @@ export const resumePage = {
     },
   ] satisfies ResumeCredential[],
   experienceNarrative: [
-    "My experience spans academic research, teaching, and customer-facing leadership. In each role I took something complex and made it usable, whether that meant helping students read regression output, structuring a dataset for reproducible analysis, or explaining results to the people who had to act on them.",
-    "As faculty began to recognize my research, I presented at symposiums, published my first article, and grew smaller analyses into larger empirical projects. Those habits carried me into graduate study and longer-term data infrastructure work. In 2026 I started Macro by Mark, a macroeconomics learning site that I build and run myself.",
+    "My experience spans academic research, teaching, editing, and customer-facing leadership. In each role I took something complex and made it usable, whether that meant helping students read regression output, structuring a dataset for reproducible analysis, or getting a student's paper ready to publish.",
+    "As faculty began to recognize my research, I presented at symposiums, published my first article, and grew smaller analyses into larger empirical projects. I have kept researching with UNLV faculty since then, presented at two WEAI annual conferences, and now edit the department's undergraduate working-paper series.",
   ],
   roles: [
     {
-      organization: "Macro by Mark",
-      role: "Founder",
-      dates: "2026 – Present",
+      organization: "UNLV Undergraduate Economics Working Paper Series",
+      role: "Editor and Series Organizer",
+      dates: "Dec 2025 – Present",
       summary:
-        "Built and run macrobymark.com, a macroeconomics learning site with concept guides, theoretical models with graded practice, and browser simulators. Built end to end with Next.js, TypeScript, Supabase, and Stripe.",
+        "Helped establish this faculty-guided outlet for undergraduate economics research and built its public website and publishing workflows with economics faculty and the University Libraries team. Launched the series publicly in September 2026 with 15 working papers. Manage the editorial workflow, manuscript standardization, and submissions for student authors.",
     },
     {
       organization: "UNLV Department of Economics",
       role: "Graduate Researcher",
-      dates: "Aug 2024 – Dec 2025",
+      dates: "Aug 2024 – Present",
       summary:
-        "Faculty-supervised research on higher-education finance, tuition-setting, and college pricing. Built institution-year data infrastructure using Python, SQL, panel econometrics, and validation checks.",
+        "Faculty-supervised research on higher-education finance, tuition-setting, and college pricing, using large-scale administrative data, panel econometrics, fixed effects, instrumental variables, and causal inference. Built the data infrastructure behind a 20-year IPEDS institution-year panel (141,711 rows × 1,864 columns, all 39 QA checks passed) and co-developed the Python, DuckDB, and SQL pipeline that automated it. Produced four working papers.",
     },
     {
       organization: "University of Nevada, Las Vegas",
       role: "Graduate Teaching Assistant",
       dates: "Aug 2024 – Dec 2025",
       summary:
-        "Supported five economics courses (micro and macro principles, statistics, econometrics, and the research seminar), built lecture materials, led review sessions, and mentored students through empirical projects and final presentations.",
+        "Supported five economics courses: principles of micro and macro, statistics, econometrics, and the research seminar. Delivered lectures and review sessions for 200+ students per semester, held office hours five days a week, and mentored 10 undergraduate researchers through their capstone projects.",
     },
     {
-      organization: "Kate Spade New York",
+      organization: "kate spade new york",
       role: "Lead Sales Associate",
       dates: "Jul 2022 – Jul 2023",
       summary:
-        "Promoted into a leadership role. Ran opening and closing operations, led the sales floor, and reported daily and weekly sales metrics to the team. Top seller across my time at the store, with top-performer recognition three years in a row.",
+        "Delivered five-figure individual sales shifts and earned top-performer recognition across my tenure. Reported daily and weekly store metrics to a team of about 15, led opening and closing, and handled about $3,600 in daily cash with 100% cash-count accuracy.",
     },
     {
-      organization: "Kate Spade New York",
-      role: "Sales Associate",
+      organization: "kate spade new york",
+      role: "Sales Associate (part-time)",
       dates: "Mar 2020 – Jul 2022",
       summary:
-        "Built a strong sales record through deep product knowledge, repeat client outreach, and consistent service across a high-traffic floor.",
+        "Built repeat clientele through proactive outreach and tailored recommendations, learned the product across categories, and handled escalations calmly. Promoted to Lead Sales Associate.",
     },
   ] satisfies ResumeRole[],
-  certificationsIntro:
-    "After the econometrics and research training, I kept going with structured programs in finance and data science that build on the same quantitative foundation.",
+  certificationsIntro: "Beyond the degree, I keep adding structured training in finance.",
   certifications: [
     {
-      title: "Environmental, Social, & Governance Specialization",
-      provider: "Corporate Finance Institute",
-      track: "Finance",
-      summary:
-        "Focused on sustainable finance, stakeholder expectations, and the risks and opportunities shaping investment and strategy decisions.",
-    },
-    {
-      title: "Data Scientist Associate",
-      provider: "DataCamp",
-      track: "Data Science",
-      summary:
-        "Structured training in Python, data analysis, visualization, statistical reasoning, and applied analytical workflows.",
+      title: "Advanced Fixed Income",
+      provider: "Corporate Finance Institute (CFI)",
+      track: "Finance · Feb 2026",
+      summary: "Yield curve construction and bootstrapping, forward rates, and derivatives valuation.",
+      href: "https://credentials.corporatefinanceinstitute.com/f22b07d8-4340-4260-bfa8-70f1c76ac1d9",
     },
   ] satisfies CertificationEntry[],
   projectsIntro:
-    "My projects center on research data infrastructure and tools that make economic evidence easier to produce, check, and use.",
+    "My projects center on research data infrastructure, publishing systems, and apps that make economics easier to learn.",
   projectCards: [
     {
       title: "Research",
@@ -384,19 +376,19 @@ export const resumePage = {
     {
       title: "Projects",
       description:
-        "Data pipelines and tools for reproducible econometric and institutional analysis.",
+        "Data pipelines, the working-paper series platform, and the apps I build.",
       href: withBase("/portfolio#projects"),
       cta: "Open portfolio",
     },
     {
       title: "Publications",
-      description: "Published papers and finished research reports.",
+      description: "Published papers, a paper under review, and conference work.",
       href: withBase("/portfolio#publications"),
       cta: "Open portfolio",
     },
     {
       title: "Macro by Mark",
-      description: "My macroeconomics learning site with models, simulators, and concept guides.",
+      description: "My platform for learning macroeconomics with real data, interactive models, and lessons.",
       href: externalLinks.macroByMark,
       cta: "Visit site",
     },
@@ -405,19 +397,19 @@ export const resumePage = {
   skillGroups: [
     {
       title: "Economics, Finance & Policy",
-      items: ["Higher-education finance", "Pricing and aid systems", "Market analysis", "Policy interpretation"],
+      items: ["Higher-education finance", "Financial aid policy", "College pricing", "Fixed income"],
     },
     {
       title: "Statistics, Econometrics & Research",
-      items: ["Panel econometrics", "Fixed effects", "Instrumental variables", "Causal inference", "Stata", "R"],
+      items: ["Panel econometrics", "Fixed effects", "Instrumental variables", "Causal inference", "Time-series forecasting", "Stata", "R"],
     },
     {
       title: "Data Science, Programming & Engineering",
-      items: ["Python", "SQL", "DuckDB", "PyArrow", "Reproducible ETL", "Data validation", "TypeScript and Next.js"],
+      items: ["Python", "SQL", "DuckDB", "LaTeX", "Git", "TypeScript", "React and Next.js", "Docker"],
     },
     {
       title: "Communication, Teaching & Leadership",
-      items: ["Lecture design", "Student mentoring", "Public speaking", "Stakeholder translation"],
+      items: ["University lecturing", "Instructional design", "Student mentoring", "Public speaking", "Project management"],
     },
   ] satisfies SkillGroup[],
 };
@@ -442,13 +434,13 @@ export const portfolioPage = {
     {
       id: "projects",
       label: "Projects",
-      intro: "Data pipelines and research tools I built for reproducible analysis, plus Macro by Mark.",
+      intro: "Data pipelines, publishing systems, and apps I've built.",
       summaryLabel: "Overview",
     },
     {
       id: "publications",
       label: "Publications",
-      intro: "Published papers and finished research reports.",
+      intro: "Published papers, work under review, and conference papers.",
       summaryLabel: "Abstract",
     },
   ] satisfies PortfolioHubSection[],
@@ -459,26 +451,27 @@ export const portfolioPage = {
     { id: "finance-pricing", label: "Finance & Pricing" },
     { id: "labor-social", label: "Labor & Social Policy" },
     { id: "econ-education", label: "Economics Education" },
+    { id: "software", label: "Software & Apps" },
   ] satisfies PortfolioHubTag[],
   entries: [
     {
       id: "portfolio-packaging-hierarchies",
       sectionId: "research",
-      year: "2026",
+      year: "2025",
       eyebrow: "Working paper",
-      title: "Packaging Hierarchies in U.S. Higher Education",
+      title: "Packaging Hierarchies in U.S. Higher Education: Pell Exposure and the Composition of Aid",
       abstract:
-        "Maps how U.S. colleges structure financial-aid packages for full-time, first-time undergraduates and how those hierarchies vary with Pell exposure using institution-year IPEDS measures built from 2009 through 2023.",
+        "Maps how U.S. colleges structure aid packages for full-time, first-time undergraduates and how those hierarchies vary with Pell exposure, using 2009–2023 IPEDS measures expressed as shares of cost of attendance. Fixed-effects models and an IV shift-share design for public four-years find higher Pell exposure is associated with more grant-heavy packages and less institutional top-off. Draft in progress with faculty collaboration.",
       tags: ["econometrics-causal", "higher-ed-policy", "finance-pricing"],
     },
     {
       id: "portfolio-costs-define-aid",
       sectionId: "research",
-      year: "2026",
+      year: "2025",
       eyebrow: "Working paper",
-      title: "When Costs Define Aid",
+      title: "When Costs Define Aid: Responses to Federal Cost-of-Attendance Caps",
       abstract:
-        "Studies how institutions adjust cost-of-attendance components when federal rules bind, showing that publics and private nonprofits respond through different pricing and non-tuition channels.",
+        "Asks whether increases in federal student aid raise colleges' published prices, with attention to cost of attendance and institutional grants. Uses a 2002–2023 IPEDS institution-year panel with high-dimensional fixed effects and Arellano-Bond difference-GMM. Findings support a two-way pricing and aid loop, with sector differences in capitalization versus grant displacement. Draft in progress for journal submission.",
       tags: ["econometrics-causal", "finance-pricing", "higher-ed-policy"],
     },
     {
@@ -505,36 +498,78 @@ export const portfolioPage = {
       id: "portfolio-macro-by-mark",
       sectionId: "projects",
       year: "2026",
-      eyebrow: "Product",
+      eyebrow: "Learning platform",
       title: "Macro by Mark",
       abstract:
-        "A macroeconomics learning site I built and run. It has concept guides, schools of thought, policy chapters, theoretical models with graded practice, and simulators that run in the browser.",
-      tags: ["econ-education"],
+        "A web platform I designed and built that teaches U.S. macroeconomics through interactive model references, simulators, and lessons, backed by economic-data and forecasting infrastructure. Full-stack TypeScript on Next.js and React, with Postgres, a time-series database, Trigger.dev jobs, and Stripe billing.",
+      tags: ["econ-education", "software"],
       href: externalLinks.macroByMark,
       ctaLabel: "Visit site",
     },
     {
-      id: "portfolio-ipeds-panel-builder",
+      id: "portfolio-marcos-island",
+      sectionId: "projects",
+      year: "2026",
+      eyebrow: "Game · in development",
+      title: "Marco's Island: 3D Economic Tycoon Game",
+      abstract:
+        "A real-time 3D resource-management game where players harvest, price, and sell goods, then reinvest in businesses, workers, and upgrades, all built around a tuned in-game economy with documented balance checks. Written in TypeScript and Three.js, with an iOS build. In development and playtesting.",
+      tags: ["software", "econ-education"],
+    },
+    {
+      id: "portfolio-getriff",
+      sectionId: "projects",
+      year: "2026",
+      eyebrow: "iOS app",
+      title: "getriff: iOS Strength-Training App",
+      abstract:
+        "An iOS workout app that plans and guides strength sessions from a 156-exercise catalog and adjusts future targets based on logged effort and time between workouts. Built with Next.js, React, and TypeScript, wrapped for iOS with Capacitor, with offline-first storage, plus its marketing site and an admin dashboard.",
+      tags: ["software"],
+    },
+    {
+      id: "portfolio-ipeds-fsa-panel",
       sectionId: "projects",
       year: "2026",
       eyebrow: "Data engineering",
-      title: "IPEDS Harmonized Panel Builder",
+      title: "IPEDS–FSA Linked Research Panel (2004–2023)",
       abstract:
-        "A reproducible Python and SQL pipeline that converts fragmented NCES IPEDS releases into auditable institution-year panels with provenance, harmonization, and release checks built in.",
-      tags: ["data-engineering", "higher-ed-policy"],
-      href: externalLinks.ipedsPanelRepo,
+        "A reproducible Python pipeline that links Federal Student Aid Title IV volume reports to NCES IPEDS institutions, resolving OPEID-to-UNITID matches year by year, checking reporting scope, and aligning aid periods. Exports a labeled institution-year research panel with codebooks and crosswalks to Stata, Parquet, and CSV.",
+      tags: ["data-engineering", "higher-ed-policy", "finance-pricing"],
+      href: externalLinks.ipedsFsaPanelRepo,
       ctaLabel: "GitHub repo",
+    },
+    {
+      id: "portfolio-econ-working-papers",
+      sectionId: "projects",
+      year: "2025",
+      eyebrow: "Publishing platform",
+      title: "UNLV Undergraduate Economics Working Paper Series",
+      abstract:
+        "Built the public website and the publishing workflow behind the series: submission and revision workflows, metadata checks, LaTeX standardization, and manuscript previews. The series launched in September 2026 with 15 working papers.",
+      tags: ["software", "econ-education"],
     },
     {
       id: "portfolio-fsa-panel-pipeline",
       sectionId: "projects",
-      year: "2026",
+      year: "2025",
       eyebrow: "Data engineering",
-      title: "Federal Student Aid Volume Reports Panel Pipeline",
+      title: "Federal Student Aid Volume Reports Panel Pipeline (1999–2025)",
       abstract:
-        "Transforms Federal Student Aid volume reports into dependable institution-year panels keyed by OPEID8 and award year, with QA checks for coverage, duplicates, gaps, and descriptor conflicts.",
+        "A reproducible Python pipeline that turns Federal Student Aid Title IV volume reports into institution-year panels keyed by OPEID8 and award year, with QA checks for coverage, duplicate keys, year gaps, and descriptor conflicts. Covers Pell grants and Direct Loans from 1999–00 through 2024–25, campus-based aid from 2001–02 through 2023–24, and FFEL from 1999–2000 through 2009–10.",
       tags: ["data-engineering", "higher-ed-policy", "finance-pricing"],
       href: externalLinks.fsaPanelRepo,
+      ctaLabel: "GitHub repo",
+    },
+    {
+      id: "portfolio-ipeds-panel-builder",
+      sectionId: "projects",
+      year: "2025",
+      eyebrow: "Data engineering",
+      title: "IPEDS Harmonized Panel Builder (2004–2024)",
+      abstract:
+        "A reproducible Python and SQL pipeline that converts NCES IPEDS cross-sections into institution-year panels with strict release checks, provenance-preserving harmonization, and auditable QC artifacts. Produces a cleaned panel for 2004–2024 and a DuckDB-backed analysis panel for 2004–2023.",
+      tags: ["data-engineering", "higher-ed-policy"],
+      href: externalLinks.ipedsPanelingRepo,
       ctaLabel: "GitHub repo",
     },
     {
@@ -558,13 +593,33 @@ export const portfolioPage = {
       tags: ["data-engineering", "econometrics-causal"],
     },
     {
+      id: "portfolio-coa-headroom",
+      sectionId: "publications",
+      year: "2026",
+      eyebrow: "Under review · Contemporary Economic Policy",
+      title: "Cost of Attendance Headroom and Institutional Grant Substitution Under Title IV Packaging",
+      abstract:
+        "With Djeto Assane (UNLV). Under review at Contemporary Economic Policy. Presented in the Contemporary Economic Policy session at WEAI's 101st Annual Conference in Denver, June 2026.",
+      tags: ["econometrics-causal", "higher-ed-policy", "finance-pricing"],
+    },
+    {
+      id: "portfolio-dynamic-aid-prices",
+      sectionId: "publications",
+      year: "2025",
+      eyebrow: "Working paper · WEAI 2025",
+      title: "A Dynamic Structure of the Causal Link Between Increases in Federal Student Aid and Increases in College Prices",
+      abstract:
+        "With Djeto Assane (UNLV). Presented in the Contemporary Economic Policy session at WEAI's 100th Annual Conference in San Francisco, June 2025.",
+      tags: ["econometrics-causal", "higher-ed-policy", "finance-pricing"],
+    },
+    {
       id: "portfolio-bennett-publication",
       sectionId: "publications",
       year: "2025",
       eyebrow: "Published research",
-      title: "Revisiting Bennett’s Hypothesis",
+      title: "Revisiting Bennett’s Hypothesis: The Unintended Effects of Student Financial Aid on the Cost of College",
       abstract:
-        "Published in Spectra Undergraduate Research Journal. Uses National Center for Education Statistics data to test whether government and institutional aid raise the cost of attendance at public and private nonprofit colleges.",
+        "Published in Spectra Undergraduate Research Journal (Vol. 4, Issue 1, 2025). Examines whether federal and institutional financial aid are associated with higher college costs across U.S. public and private nonprofit institutions, revisiting Bennett's Hypothesis with NCES data.",
       tags: ["higher-ed-policy", "finance-pricing"],
       href: externalLinks.bennettDoi,
       ctaLabel: "Read publication",

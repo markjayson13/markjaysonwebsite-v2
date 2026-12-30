@@ -17,6 +17,9 @@ export const externalLinks = {
   bennettDoi: "https://doi.org/10.9741/2766-7227.1033",
   ipedsPanelRepo: "https://github.com/markjayson13/IPEDSDB_Panel",
   fsaPanelRepo: "https://github.com/markjayson13/FSAVolumeReports_Panel",
+  ipedsPanelingRepo: "https://github.com/markjayson13/IPEDS_Paneling",
+  ipedsFsaPanelRepo: "https://github.com/markjayson13/IPEDS-FSA_Panel",
+  macroByMarkLinkedIn: "https://www.linkedin.com/company/macrobymark/",
 } as const;
 
 export type StructuredDataValue =
@@ -196,10 +199,10 @@ export const pageThemes: Record<string, PageTheme> = {
 export const profile = {
   name: "Mark Jayson Farol",
   fullName: "Mark Jayson Martinez Farol",
-  title: "Economist & Data Scientist",
+  title: "Economist & Research Analyst",
   location: "Las Vegas, Nevada, United States",
   summary:
-    "Economist and data scientist who builds research data pipelines and uses econometrics to study higher-education finance, pricing, and policy.",
+    "Economist and research analyst who uses large-scale administrative data to study higher-education finance: how colleges respond to financial-aid policy and what students pay.",
 };
 
 export const identityPersonStructuredData: StructuredDataNode = {
@@ -265,8 +268,9 @@ export const buildHomeStructuredData = (): StructuredDataNode[] => [
     "@id": `${externalLinks.macroByMark}/#organization`,
     name: "Macro by Mark",
     url: externalLinks.macroByMark,
-    description: "A macroeconomics learning site with concept guides, theoretical models, and browser simulators.",
+    description: "A platform that brings economic data, interactive models, and learning tools for macroeconomics into one place.",
     founder: personRef,
+    sameAs: [externalLinks.macroByMarkLinkedIn],
   },
 ];
 
@@ -291,9 +295,9 @@ export const buildPortfolioStructuredData = (pageUrl: string, name: string, desc
       },
       {
         "@type": "SoftwareSourceCode",
-        name: "IPEDSDB_Panel",
-        description: "Python and SQL pipeline that builds a checked institution-year panel from NCES IPEDS Access databases, 2004-2023.",
-        codeRepository: externalLinks.ipedsPanelRepo,
+        name: "IPEDS_Paneling",
+        description: "Python and SQL pipeline that builds institution-year panels from NCES IPEDS cross-sections, 2004-2024.",
+        codeRepository: externalLinks.ipedsPanelingRepo,
         programmingLanguage: ["Python", "SQL"],
         author: personRef,
       },
@@ -368,7 +372,7 @@ export const buildPrimaryImageStructuredData = (pageUrl: string, image: Indexabl
 export const socialPreviewImages = {
   card: {
     src: withBase("/images/og-card.jpg"),
-    alt: "MJ logo with the name Mark Jayson Martinez Farol and the titles economist, data scientist, and founder of Macro by Mark.",
+    alt: "MJ logo with the name Mark Jayson Martinez Farol, economist and research analyst, and Macro by Mark.",
     width: 1200,
     height: 630,
   },
